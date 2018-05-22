@@ -1,1 +1,2 @@
-wstęp
+### Czym jest Spring Framework?
+Jest to szkielet(ang. framework) tworzenia aplikacji w języku Java. Jest najbardziej popularnym tego typu rozwiązaniem pozwalającym na tworzenie aplikacji typu "enterprise" w Javie. Miliony programistów na świecie używa Springa by tworzyć wysokowydajny, łatwo testowalny i wielokrotnie używalny kod. Spring powstał na bazie kodu opublikowanego w książce Roda Johnsona "Design and Development". Pierwsze jego wydanie pojawiło się w 2002 roku. 
