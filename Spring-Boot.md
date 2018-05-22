@@ -13,10 +13,13 @@ Czym jest wstrzykiwanie zależności dokładnie? Rozważmy oba słowa tej nazy o
 Dependency Injection może zostać zrealizowane na przykład poprzez przekazanie parametrów do konstruktora albo przez użycie metod "setterów". 
 
 ### Czym jest Spring Boot?
-Spring Boot został "zbudowany" na podwalinach Springa. Założeniem jego powstania była redukcja ilości konfiguracji potrzebnej aby stworzyć aplikację z użyciem Springa. Ponieważ Spring jest bardzo rozbudowany, posiada on wiele opcji i możliwości konfiguracji. Spring Boot zawiera dokładnie to czego zdecydowana większość użytkowników potrzebuje na starcie. Dzięki temu pozwala na szybki start z tą technologią bez zbędnych konfiguracji. Oczywiście można wszystko dostosować do swoich potrzeb ale w większści przypadków nie będzie to potrzebne. 
+Spring Boot został "zbudowany" na podwalinach Springa. Przyświeca mu idea "convention over configuration". Założeniem jego powstania była redukcja ilości konfiguracji potrzebnej aby stworzyć aplikację z użyciem Springa. Ponieważ Spring jest bardzo rozbudowany, posiada on wiele opcji i możliwości konfiguracji. Spring Boot zawiera dokładnie to czego zdecydowana większość użytkowników potrzebuje na starcie. Dzięki temu pozwala na szybki start z tą technologią bez zbędnych konfiguracji. Oczywiście można wszystko dostosować do swoich potrzeb ale w większści przypadków nie będzie to potrzebne. 
 
 * Spring Boot zapewnia nam najczęściej używane zależności "out of the box" unikając kolizji wersji. 
 * Aplikacje stworzone przy użyciu Spring Boot mogą działać niezależnie (standalone) używając wbudowanych kontenerów albo mogą zostać umieszczone jako WAR w zewnętrznych kontenerach. 
 * Spring Boot zapewnia wiele sposobów na uruchomienie aplikacji: `java -jar`, `mvn spring-boot:run` lub tradycyjny WAR.
 * Spring Boot zapewnia prosto z pudełka wiele cech, które są przydatne dla wielu rodzajów projektów, np. wbudowane serwery, bezpieczeństwo, metryki, sprawdzanie stanu aplikacji, zewnętrzną konfigurację. 
+
+### Czas rozpocząć zabawę
+
 
