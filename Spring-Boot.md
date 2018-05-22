@@ -20,6 +20,16 @@ Spring Boot został "zbudowany" na podwalinach Springa. Przyświeca mu idea "con
 * Spring Boot zapewnia wiele sposobów na uruchomienie aplikacji: `java -jar`, `mvn spring-boot:run` lub tradycyjny WAR.
 * Spring Boot zapewnia prosto z pudełka wiele cech, które są przydatne dla wielu rodzajów projektów, np. wbudowane serwery, bezpieczeństwo, metryki, sprawdzanie stanu aplikacji, zewnętrzną konfigurację. 
 
-### Czas rozpocząć zabawę
+### Jak rozpocząć zabawę ze Spring Boot?
+Jest na to kilka sposobów:
+* Stworzenie projektu przy użyciu Mavena
+* Użycie Spring Initializr
+* Użycie Spring Boot CLI
+* Użycie Spring Tool Suite IDE
+
+W tym artykule pokażę pierwszy z wymienionych sposobów. A więc zaczynajmy!
+
+### Pierwszy projekt
+
 
 
