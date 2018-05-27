@@ -1,4 +1,4 @@
-# Czym tak właściwie Continuous Integration(CI) ?
+# Czym tak właściwie jest Continuous Integration(CI) ?
 
 **Continuous Integration (pl. ciągła integracja)** to praktyka stosowana podczas rozwoju oprogramowania, polegająca na częstym, regularnym włączaniu (integracji) bieżących zmian w kodzie do głównego repozytorium i każdorazowej weryfikacji zmian, poprzez zbudowanie projektu.
 Warto podkreślić, że prawidłowy proces budowania to nie tylko kompilacja ale jednoczesne wykonanie testów, inspekcja kodu oraz wdrożenie.
@@ -20,10 +20,11 @@ Proces ciągłej integracji wymaga wsparcia kilku narzędzi: **repozytorium kodu
 **Serwer ciągłej integracji** odpowiada za dwie podstawowe czynności: okresową przebudowę projektu i udostępnienie wyników. Interwał przebudowywania projektu możemy dowolnie konfigurować. Dobrze sprawdza się przebudowywanie projektu po każdej publikacji nowego kodu.
 Jeden serwer może obsługiwać kilka projektów jednocześnie.
 
+![](http://3lsqjy1sj7i027fcn749gutj-wpengine.netdna-ssl.com/wp-content/uploads/2015/12/409-images-for-snap-blog-postedit_image1.png)
 
 [Źródło: www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/](www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/)
 
-Dodatkowe funkcjonalności zapewniane przez serwer to:
+#### # Dodatkowe funkcjonalności zapewniane przez serwer to:
 * automatyczne _triggerowanie_(uruchamianie) budowania spowodowane na przykład zmianą w repozytorium kodu
 * powiadamianie zespołu o problemach poprzez mail, komunikator.
 * cykliczne przeprowadzanie statycznej analizy kodu.
@@ -35,8 +36,22 @@ W naszym projekcie jako serwer ciągłej integracji wybraliśmy Travis CI, któr
 ### Kilka słów o Travisie
 
 Serwer ten świetnie współpracuje z wybranym przez nas repozytorium kodu **GitHub** oraz narzędziem do deploymentu **Heroku**.
-Dostarcza wiele dodatkowych funkcjonalności, które na co dzień ułatwiają nam pracę nad projektem: odsyłanie odpowiedzi zwrotnej z wynikami budowania z powrotem do GitHuba, uruchamianie deployowania aplikacji z użyciem Heroku.
 
+Dostarcza wiele dodatkowych funkcjonalności, które na co dzień ułatwiają nam pracę nad projektem: odsyłanie odpowiedzi zwrotnej z wynikami budowania do GitHuba, uruchamianie deployowania aplikacji z użyciem Heroku.
 
+#### Jak to działa?
 
+Gdy uruchomisz **_build_**, Travis CI klonuje repozytorium do wirtualnego środowiska i wykonuje serię zadań budujących i testujących. Jeśli coś pójdzie nie tak, końcowy status oznaczony jest jako **broken**, w przeciwnym przypadku **passed**.
+W przypadku pozytywnego scenariusza Travis CI może uruchomić deployment na serwerze webowym lub hoście aplikacyjnym.
 
+#### Podstawowe pojęcia
+
+1. **Job** - zautomatyzowany proces, który klonuje repozytorium i wykonuje serię faz(**_phase_**). Jego status oznaczony jest jako ```failed``` w momencie gdy ```script```_** _**phase**_ **_zwróci niezerowy wynik.
+2. **Phase** - sekwencyjny krok będący częścią **_joba_**. Przykładowo ```install``` phase występuje przed ```build``` _**phase**_.
+3. **Build** - grupa _**jobów**_.
+4. **Stage** - grupa _**jobów**_ uruchamianych równolegle, składających się na sekwencyjny _**build**_.
+
+#### Wirtualne środowisko
+
+Travis CI daje możliwość wyboru jednego z trzech rodzajów środowiska, w którym uruchomione zostanie budowanie projektu.
+1. 
