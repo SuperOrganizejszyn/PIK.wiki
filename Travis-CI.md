@@ -24,7 +24,7 @@ Jeden serwer może obsługiwać kilka projektów jednocześnie.
 
 [Źródło: www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/](www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/)
 
-#### # Dodatkowe funkcjonalności zapewniane przez serwer to:
+#### Dodatkowe funkcjonalności zapewniane przez serwer to:
 * automatyczne _triggerowanie_(uruchamianie) budowania spowodowane na przykład zmianą w repozytorium kodu
 * powiadamianie zespołu o problemach poprzez mail, komunikator.
 * cykliczne przeprowadzanie statycznej analizy kodu.
