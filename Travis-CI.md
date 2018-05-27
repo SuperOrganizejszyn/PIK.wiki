@@ -65,7 +65,7 @@ Travis CI daje możliwość wyboru jednego z trzech rodzajów środowiska, w kt�
 ### Konfiguracja
 
 Po założeniu konta na stronie [https://travis-ci.com/](https://travis-ci.com/) i połączeniu z kontem na GitHubie można rozpocząć integrację obu systemów.
-Aby zintegrować Travis CI ze swoim projektem należy dodać plik z konfiguracją ```travis.yml``` do swojego repozytorium.
+Aby zintegrować Travis CI ze swoim projektem należy dodać plik z konfiguracją ```.travis.yml``` do swojego repozytorium.
 Przykładowy plik:
 
 ```yaml
@@ -79,3 +79,28 @@ deploy:
     all_branches: true
 ```
 Powyższa konfiguracja specyfikuje język w jakim wykonany jest projekt ```language```, szczegóły i parametry deploymentu: sekcja ```deploy```, gdzie wskazujemy m.in serwer: ```provider```. Oprócz tego wskazane jest, że budowanie ma być wyzwalane zmianą na każdej gałęzi w repozytorium ```on: all_branches: true ```.
+
+### Dodatkowe informacje
+
+#### Całość budowania można dzielić na wiele faz m.in:
+* ```before_install```
+* ```install```
+* ```before_script```
+* ```script```
+* ```before_cache```
+* ```after_success```
+* ```after_failure```
+* ```before_deploy```
+* ```deploy```
+* ```after_deploy```
+* ```after_script``` itd.
+
+Travis CI dostarcza wiele udogodnień i możliwości dostosowania procesu do własnych potrzeb, poprzez dodawanie faz i kroków do pliku ```.travis.yml```. Wspiera wiele języków i technologii. Po więcej informacji odsyłam do oficjalnej [dokumentacji](https://docs.travis-ci.com/) tego narzędzia.
+
+### Travis CI a nasz projekt
+
+W naszym projekcie wykorzystujemy Travis CI do budowania każdej zmiany w repozytorium (aktualnie na każdej gałęzi). Po otwarciu **pull requesta** następuje oczekiwanie na status wyzwolonych **buildów**, dopiero w momencie gdy zwrócony wynik będzie **pozytywny** następuje możliwość zmergowania kodu i zamknięcie **pull requesta**. Deployment naszej aplikacji jest wykonywany przy użyciu Heroku. Travis zapewnia nam pełną automatyzację tego procesu, logi a także dostosowanie go do naszych potrzeb poprzez proste zmiany w pliku konfiguracyjnym.
+
+Ważnym argumentem przy wyborze tego narzędzia był fakt, że jest on darmowy a serwer _stawia się_ praktycznie sam, w przeciwieństwie do np. Jenkinsa.
+
+Użycie tego serwera ciągłej integracji przybliżyło nam idee CI, przekonało, że takie podejście przyspiesza proces tworzenia oprogramowania, ułatwia współpracę oraz zmniejsza ryzyko wystąpienia błędów w logice aplikacji. 
