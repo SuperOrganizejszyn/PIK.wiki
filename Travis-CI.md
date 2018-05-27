@@ -30,6 +30,9 @@ Jeden serwer może obsługiwać kilka projektów jednocześnie.
 * cykliczne przeprowadzanie statycznej analizy kodu.
 
 ## Travis CI
+![](https://github.com/travis-ci/docs-travis-ci-com/blob/master/images/travis-mascot-200px.png)
+
+[Źródło: https://github.com/travis-ci/docs-travis-ci-com/blob/master/images/travis-mascot-200px.png](https://github.com/travis-ci/docs-travis-ci-com/blob/master/images/travis-mascot-200px.png)
 
 W naszym projekcie jako serwer ciągłej integracji wybraliśmy Travis CI, który jest darmowy i bardzo łatwy w użytkowaniu.
 
@@ -39,22 +42,40 @@ Serwer ten świetnie współpracuje z wybranym przez nas repozytorium kodu **Git
 
 Dostarcza wiele dodatkowych funkcjonalności, które na co dzień ułatwiają nam pracę nad projektem: odsyłanie odpowiedzi zwrotnej z wynikami budowania do GitHuba, uruchamianie deployowania aplikacji z użyciem Heroku.
 
-#### Jak to działa?
+### Jak to działa?
 
 Gdy uruchomisz **_build_**, Travis CI klonuje repozytorium do wirtualnego środowiska i wykonuje serię zadań budujących i testujących. Jeśli coś pójdzie nie tak, końcowy status oznaczony jest jako **broken**, w przeciwnym przypadku **passed**.
 W przypadku pozytywnego scenariusza Travis CI może uruchomić deployment na serwerze webowym lub hoście aplikacyjnym.
 
-#### Podstawowe pojęcia
+### Podstawowe pojęcia
 
 1. **Job** - zautomatyzowany proces, który klonuje repozytorium i wykonuje serię faz(**_phase_**). Jego status oznaczony jest jako ```failed``` w momencie gdy ```script```_** _**phase**_ **_zwróci niezerowy wynik.
 2. **Phase** - sekwencyjny krok będący częścią **_joba_**. Przykładowo ```install``` phase występuje przed ```build``` _**phase**_.
 3. **Build** - grupa _**jobów**_.
 4. **Stage** - grupa _**jobów**_ uruchamianych równolegle, składających się na sekwencyjny _**build**_.
 
-#### Wirtualne środowisko
+### Wirtualne środowisko
 
 Travis CI daje możliwość wyboru jednego z trzech rodzajów środowiska, w którym uruchomione zostanie budowanie projektu.
 
 1. **Container-based** - jest to domyślna opcja, dostępne środowisko to system Ubuntu uruchamiany w kontenerze.
 2. **Sudo-enabled** - system Ubuntu jest w tym przypadku uruchamiany na wirtualnej maszynie, dodatkowa funkcjonalność dostarczana przez to środowisko to wykonywanie czynności jako ```superuser```.
 3. **OS X** - używa jednego z kilku systemów operacyjnych z rodziny OS X.
+
+### Konfiguracja
+
+Po założeniu konta na stronie [https://travis-ci.com/](https://travis-ci.com/) i połączeniu z kontem na GitHubie można rozpocząć integrację obu systemów.
+Aby zintegrować Travis CI ze swoim projektem należy dodać plik z konfiguracją ```travis.yml``` do swojego repozytorium.
+Przykładowy plik:
+
+```yaml
+language: java
+deploy:
+  provider: heroku
+  api_key:
+    secure: ****
+  app: pik-projekcik
+  on:
+    all_branches: true
+```
+Powyższa konfiguracja specyfikuje język w jakim wykonany jest projekt ```language```, szczegóły i parametry deploymentu: sekcja ```deploy```, gdzie wskazujemy m.in serwer: ```provider```. Oprócz tego wskazane jest, że budowanie ma być wyzwalane zmianą na każdej gałęzi w repozytorium ```on: all_branches: true ```.
