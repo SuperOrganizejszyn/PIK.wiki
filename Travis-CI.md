@@ -15,5 +15,28 @@ Warto podkreślić, że prawidłowy proces budowania to nie tylko kompilacja ale
 
 ## Jak zacząć?
 
-Proces ciągłej integracji wymaga wsparcia kilku narzędzi: **repozytorium kodu**
+Proces ciągłej integracji wymaga wsparcia kilku narzędzi: **repozytorium kodu** (GitHub, GitLab, Bitbucket, SVN), **serwer ciągłej integracji** (Travis CI, Jenkins, Hudson, TeamCity).
+
+**Serwer ciągłej integracji** odpowiada za dwie podstawowe czynności: okresową przebudowę projektu i udostępnienie wyników. Interwał przebudowywania projektu możemy dowolnie konfigurować. Dobrze sprawdza się przebudowywanie projektu po każdej publikacji nowego kodu.
+Jeden serwer może obsługiwać kilka projektów jednocześnie.
+
+
+[Źródło: www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/](www.mindtheproduct.com/2016/02/what-the-hell-are-ci-cd-and-devops-a-cheatsheet-for-the-rest-of-us/)
+
+Dodatkowe funkcjonalności zapewniane przez serwer to:
+* automatyczne _triggerowanie_(uruchamianie) budowania spowodowane na przykład zmianą w repozytorium kodu
+* powiadamianie zespołu o problemach poprzez mail, komunikator.
+* cykliczne przeprowadzanie statycznej analizy kodu.
+
+## Travis CI
+
+W naszym projekcie jako serwer ciągłej integracji wybraliśmy Travis CI, który jest darmowy i bardzo łatwy w użytkowaniu.
+
+### Kilka słów o Travisie
+
+Serwer ten świetnie współpracuje z wybranym przez nas repozytorium kodu **GitHub** oraz narzędziem do deploymentu **Heroku**.
+Dostarcza wiele dodatkowych funkcjonalności, które na co dzień ułatwiają nam pracę nad projektem: odsyłanie odpowiedzi zwrotnej z wynikami budowania z powrotem do GitHuba, uruchamianie deployowania aplikacji z użyciem Heroku.
+
+
+
 
