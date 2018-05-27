@@ -32,6 +32,16 @@ cd /etc/init.d
 update-rc.d nexus defaults
 service nexus start
 ```
-I na koniec, wejdź na localhost:8082, domyślne dane logowania to admin/admin123
+W swoim pliku pom.xml, swojego projektu dodaj:
+```
+	<repositories>
+		<repository>
+			<id>maven-group</id>
+			<url>http://nazwa_hosta:8082/repository/maven-group/</url>
+		</repository>
+	</repositories>
+```
+
+I koniec, wejdź na localhost:8082, domyślne dane logowania to admin/admin123
 
 ![](http://www.mtitek.com/tutorials/tools/nexus-welcome.png)
