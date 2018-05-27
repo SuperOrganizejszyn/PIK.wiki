@@ -1,9 +1,9 @@
-### Czym jest Spring Framework?
+# Czym jest Spring Framework?
 Jest to **szkielet (framework)** tworzenia aplikacji w języku **Java**. Jest najbardziej popularnym tego typu rozwiązaniem pozwalającym na tworzenie aplikacji typu "enterprise" w Javie. Miliony programistów na świecie używa Springa by tworzyć wysokowydajny, łatwo testowalny i wielokrotnie używalny kod. Spring powstał na bazie kodu opublikowanego w książce Roda Johnsona "Design and Development". Pierwsze jego wydanie pojawiło się w 2002 roku. 
 
 Spring powstał jako alternatywa dla programowania aplikacji z użyciem Enterprise JavaBeans. Programowanie z użyciem EJB narzucało wiele ograniczeń – wymagając między innymi przyjęcia określonego modelu tworzenia oprogramowania. Funkcjonalność EJB okazała się także za "ciężka" do wszystkich zastosowań. Odmienna koncepcja Springa – lekkiego szablonu, który nie wymusza specyficznego modelu programowania, stała się bardzo popularna wśród programistów Javy.
 
-### Słów kilka o Dependency Injection
+# Słów kilka o Dependency Injection
 Koncepcja, z którą Spring jest najbardziej identyfikowany to **Wstrzykiwanie Zależności (Dependency Injection)**, które jest pewnym uogólnieniem koncepcji **Odwrócenia Sterowania (Inversion of Control)**. Odwrócenie sterowania jest ogólną koncepcją i może być wyrażona przez wiele różnym sposobów. Wstrzykiwanie zależności jest tylko jednym z przykładów IoC. 
 
 Gdy piszemy złożoną aplikację w Javie, klasy powinny być tak bardzo niezależne od innych klas jak to tylko jest możliwe. Robimy to po to by zwiększyć możliwość użycia wielokrotnego tych klas i testowania ich niezależnie od innych klas podczas wykonywania testów jednostkowych. Dependency Injection pomaga nam "sklejać" te klasy razem a przy tym zachowywać je niezależnie. 
@@ -12,7 +12,7 @@ Czym jest wstrzykiwanie zależności dokładnie? Rozważmy oba słowa tej nazy o
 
 Dependency Injection może zostać zrealizowane na przykład poprzez przekazanie parametrów do konstruktora albo przez użycie metod "setterów". 
 
-### Czym jest Spring Boot?
+# Czym jest Spring Boot?
 Spring Boot został "zbudowany" na podwalinach Springa. Przyświeca mu idea "convention over configuration". Założeniem jego powstania była redukcja ilości konfiguracji potrzebnej aby stworzyć aplikację z użyciem Springa. Ponieważ Spring jest bardzo rozbudowany, posiada on wiele opcji i możliwości konfiguracji. Spring Boot zawiera dokładnie to czego zdecydowana większość użytkowników potrzebuje na starcie. Dzięki temu pozwala na szybki start z tą technologią bez zbędnych konfiguracji. Oczywiście można wszystko dostosować do swoich potrzeb ale w większści przypadków nie będzie to potrzebne. 
 
 * Spring Boot zapewnia nam najczęściej używane zależności "out of the box" unikając kolizji wersji. 
@@ -20,7 +20,7 @@ Spring Boot został "zbudowany" na podwalinach Springa. Przyświeca mu idea "con
 * Spring Boot zapewnia wiele sposobów na uruchomienie aplikacji: `java -jar`, `mvn spring-boot:run` lub tradycyjny WAR.
 * Spring Boot zapewnia prosto z pudełka wiele cech, które są przydatne dla wielu rodzajów projektów, np. wbudowane serwery, bezpieczeństwo, metryki, sprawdzanie stanu aplikacji, zewnętrzną konfigurację. 
 
-### Jak rozpocząć zabawę ze Spring Boot?
+# Jak rozpocząć zabawę ze Spring Boot?
 Jest na to kilka sposobów:
 * Stworzenie projektu przy użyciu Mavena
 * Użycie Spring Initializr
@@ -29,7 +29,69 @@ Jest na to kilka sposobów:
 
 W tym artykule pokażę pierwszy z wymienionych sposobów. A więc zaczynajmy!
 
-### Pierwszy projekt
+# Pierwszy projekt
+W tej części opiszę jak stworzyć prostą aplikację webową "Hello World!", która pokaże nam przy okazji kilka cech Spring Boot. Użyjemy Mavena do budowania tego projektu, ponieważ większość IDE go wspiera.
+
+Zanim zaczniemy, otwórz terminal i uruchom poniższe polecenia aby sprawdzić czy masz zainstalowane odpowiednie wersje Javy i Mavena. 
+
+```
+$ java -version
+java version "1.8.0_102"
+Java(TM) SE Runtime Environment (build 1.8.0_102-b14)
+Java HotSpot(TM) 64-Bit Server VM (build 25.102-b14, mixed mode)
+```
+
+A następnie:
+
+```
+$ mvn -v
+Apache Maven 3.3.9 (bb52d8502b132ec0a5a3f4c09453c07478323dc5; 2015-11-10T16:41:47+00:00)
+Maven home: /usr/local/Cellar/maven/3.3.9/libexec
+Java version: 1.8.0_102, vendor: Oracle Corporation
+```
+
+
+### Stworzenie POM
+Aby zacząć musimy stworzyć używany przez Mavena plik `pom.xml`. Plik ten jest "przepisem" na to w jaki sposób budować projekt. Otwórz Twój ulubiony edytor tekstu i dodaj następujące linijki:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.example</groupId>
+	<artifactId>myproject</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.0.2.RELEASE</version>
+	</parent>
+
+	<!-- Additional lines to be added here... -->
+
+</project>
+```
+
+Dzięki powyższym linijkom powinieneś mieć działający "build". Możesz przetestować to uruchamiając polecenie `mvn package` (na tą chwilę możesz zignorować ostrzeżenie “jar will be empty - no content was marked for inclusion!”). 
+
+Na tym etapie możesz zaimportować projekt do IDE (większość nowoczesnych IDE zawiera wbudowane wsparcie dla Mavena). Jednak dla uproszczenia będziemy korzystać z prostego edytora tekstowego w tym przykładzie.
+
+### Dodanie zależności 
+Spring Boot zapewnia nam wiele "starterów", które pozwalają na dodawanie bibliotek jar do naszej ścieżki "classpath". Nasza przykładowa aplikacja używa już `spring-boot-starter-parent` w sekcji `parent` w naszym POMie. `spring-boot-starter-parent` jest specjalnym starterem, który zapewnia użyteczne domyślne opcje dla Mavena. Zapewnia także sekcję zarządzania zależnościami i dzięki temu możesz ominąć tagi `version` dla zależności. 
+
+Inne startery zapewniają zależności, które są prawdopodobne, że będą potrzebne podczas rozwijania poszczególnych typów aplikacji. Ponieważ rozwijamy aplikację webową, dodajemy zależność `spring-boot-starter-web`. Zanim to zrobimy możemy spojrzeć na to co mamy przez wykokanie polecenia:
+
+```
+$ mvn dependency:tree
+
+[INFO] com.example:myproject:jar:0.0.1-SNAPSHOT
+```
+Polecenie `mvn dependency:tree` 
+
+
 
 
 
