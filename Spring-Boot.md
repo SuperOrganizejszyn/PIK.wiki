@@ -89,8 +89,57 @@ $ mvn dependency:tree
 
 [INFO] com.example:myproject:jar:0.0.1-SNAPSHOT
 ```
-Polecenie `mvn dependency:tree` 
+Polecenie `mvn dependency:tree` wyświetla drzewo reprezentujące zależności Twojego projektu. Możesz zauważyć, że `spring-boot-starter-parent` sam w sobie nie dostarcza zależności. Aby dodać potrzebne zależności, edytuj `pom.xml` i dodaj zależność `spring-boot-starter-web` tuż pod sekcją `parent`. 
 
+```xml
+<dependencies>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-web</artifactId>
+	</dependency>
+</dependencies>
+```
+Jeśli uruchomisz polecenie `mvn dependency:tree` po raz kolejny, zauważysz, że pojawiło się teraz kilka dodatkowych zależności, zawierających webserwer Tomcat i Spring Boot.
+
+### Piszemy kod
+By skończyć naszą aplikację, musimy stworzyć pojedyńczy plik Javy. Domyślnie, Maven kompiluje źródła z `src/main/java`, a więc musisz stworzyć strukturę folderów a następnie dodać plik o nazwie `src/main/java/Example.java`, który zawiera następujący kod:
+
+```java
+import org.springframework.boot.*;
+import org.springframework.boot.autoconfigure.*;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@EnableAutoConfiguration
+public class Example {
+
+	@RequestMapping("/")
+	String home() {
+		return "Hello World!";
+	}
+
+	public static void main(String[] args) throws Exception {
+		SpringApplication.run(Example.class, args);
+	}
+
+}
+```
+Mimo, że nie widać tu zbyt dużo kodu to tak naprawdę dzieje się tu sporo. W kolejnych częściach omówię to dokładniej.
+
+### Adnotacje @RestController i @RequestMapping
+Pierwsza adnotacja w klasie `Example` to `@RestController`. Jest to adnotacja _stereotype_. Zapewnia wskazówki dla ludzi czytających kod i dla Springa, że klasa ta odgrywa specyficzną rolę. W tym przypadku, nasza klasa jest webowym kontrolerem, a więc Spring korzysta z niej gdy zajmuje się przetwarzaniem przychodzących zapytań. 
+
+Adnotacja @RequestMapping zapewnia informacje o "trasowaniu". Mówi Springowi, że dowolne zapytanie HTTP, które ma ścieżkę `/` powinno być zamapowane do metody `home`. Adnotacja `@RestController` mówi Springowi, żeby "renderować" wynikowy string z powrotem do wołającego. 
+
+Adnotacje `@RestController` i `@RequestMapping` zą adnotacjami Spring MVC. Nie są specyficzne dla Spring Boota. 
+
+### Adnotacja @EnableAutoConfiguration
+Adnotacja ta mówi Spring Bootowi, żeby "zgadywał" w jaki sposób chcesz skonfigurować Springa, bazując na zależnościach w bibliotekach jar, które dodałeś. Ponieważ `spring-boot-starter-web` dodaje Tomcata i Springa MVC, autokonfiguracja zakłada, że rozwijasz aplikację webową i ustawiasz Springa w sposób pasujący do niej.
+
+Autokonfiguracja jest stworzona by działać dobrze ze "Starterami" ale te dwie koncepcje nie są połączone bezpośrednio. Możesz wybrać zależności jar w odosobnieniu od starterów. Spring Boot wciąż zrobi co w jego mocy by autokonfigurować aplikację.
+
+### Metoda "main"
+Ostatnią częścią aplikacji jest metoda `main`. Jest to po prostu standardowa metoda, która odzwierciedla konwencje Javy dla punktu wejścia do aplikacji. Metoda `main` odnosi się do klasy `SpringApplication`
 
 
 
