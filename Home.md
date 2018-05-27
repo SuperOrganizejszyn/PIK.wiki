@@ -1,1 +1,1 @@
-Welcome to the PIK wiki!
+### Artykuły będące wstępem do technologii użytych w projekcie.
