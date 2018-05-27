@@ -1,7 +1,7 @@
 # Czym tak właściwie jest Continuous Integration(CI) ?
 
 **Continuous Integration (pl. ciągła integracja)** to praktyka stosowana podczas rozwoju oprogramowania, polegająca na częstym, regularnym włączaniu (integracji) bieżących zmian w kodzie do głównego repozytorium i każdorazowej weryfikacji zmian, poprzez zbudowanie projektu.
-Warto podkreślić, że prawidłowy proces budowania to nie tylko kompilacja ale jednoczesne wykonanie testów, inspekcja kodu oraz wdrożenie.
+Warto podkreślić, że prawidłowy proces budowania to nie tylko kompilacja, ale jednoczesne wykonanie testów, inspekcja kodu oraz wdrożenie.
 
 ## Zalety stosowania ciągłej integracji:
 
