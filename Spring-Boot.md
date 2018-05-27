@@ -166,7 +166,69 @@ Hello World!
 Aby zakończyć aplikację możesz użyć `ctrl-c`.
 
 ### Tworzenie wykonywalnego jara
+Na koniec stworzymy pełny wykonywalny plik jar zawierający wszystko co potrzebne, który może działać na produkcji. Wykonywalne jary (czasami nazywane "grubymi") są archiwami zawierającymi Twoje skompilowane klasy razem z zależnościami, których wymaga Twój kod do uruchomienia.
 
+Java nie zapewnia standardowych metod do ładowania zagnieżdżonych plików jar (pliki jar, które są same w sobie zawarte w jarze). Może to być problematyczne jeśli chcesz stworzyć samozawierającą się aplikację. 
+Aby rozwiązać ten problem wielu programistów używa "uber" jarów. Taki jar pakuje wszystkie klasy z wszystkich zależności aplikacji w jedno archiwum. Problem z tym podejściem jest taki, że ciężko jest się połapać jakie biblioteki są w Twojej aplikacji. 
+Spring Boot używa innego podejścia i pozwala na zagnieżdżanie jarów bezpośrednio.
+
+Aby stworzyć wykonywalny jar musimy dodać `spring-boot-maven-plugin` do naszego `pom.xml`. Aby to zrobić, wstaw poniższe linie tuż pod sekcją `dependencies`:
+
+```xml
+<build>
+	<plugins>
+		<plugin>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-maven-plugin</artifactId>
+		</plugin>
+	</plugins>
+</build>
+```
+POM `spring-boot-starter-parent` zawiera konfigurację `<executions>` do połączenia celu `repackage`. Jeśli nie używasz POMu rodzica, to musisz zadeklarować tą konfigurację samemu. 
+
+
+Zapisz plik `pom.xml` i uruchom polecenie `mvn package` z linii poleceń:
+```
+$ mvn package
+
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building myproject 0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] .... ..
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ myproject ---
+[INFO] Building jar: /Users/developer/example/spring-boot-example/target/myproject-0.0.1-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot-maven-plugin:2.0.2.RELEASE:repackage (default) @ myproject ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+```
+Jeśli spojrzysz teraz na katalog `target` to powinieneś zobaczyć w nim `myproject-0.0.1-SNAPSHOT.jar`. Ten plik powinien ważyć około 10MB. Jeśli chcesz do niego zajrzeć to możesz użyć polecenia `jar tvf`:
+```
+$ jar tvf target/myproject-0.0.1-SNAPSHOT.jar
+```
+Powinieneś także zobaczyć dużo mniejszy plik nazwany `myproject-0.0.1-SNAPSHOT.jar.original` w folderze `target`. Jest to oryginalny plik jar, który Maven stworzył przed tym jak został ona przepakowany przez Spring Boota. 
+
+
+Aby uruchomić aplikację, użyj polecenia `java -jar`:
+```
+$ java -jar target/myproject-0.0.1-SNAPSHOT.jar
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::  (v2.0.2.RELEASE)
+....... . . .
+....... . . . (log output here)
+....... . . .
+........ Started Example in 2.536 seconds (JVM running for 2.864)
+```
+Tak jak poprzednio, aby wyjść z aplikacji użyj `ctrl-c`. 
 
 
 
