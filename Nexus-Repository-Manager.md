@@ -43,5 +43,26 @@ W swoim pliku pom.xml, swojego projektu dodaj:
 ```
 
 I koniec, wejdź na localhost:8082, domyślne dane logowania to admin/admin123
-
 ![](http://www.mtitek.com/tutorials/tools/nexus-welcome.png)
+
+# Repozytoria
+Domyślnie dodane są wszystkie podstawowe repozytoria mavena
+
+Aby dodać własne repozytorium, takie do którego możemy dodać własny plik, należy wejść:
+```
+Ustawienia -> Repository -> Repositories -> Create Repository
+```
+Z listy wybieramy
+```
+raw(hosted)
+```
+![](https://preview.ibb.co/edqWXd/nexusrepo.png)
+
+Następnie podaj nazwę repozytorium i wciśnij Create repository
+
+# Wysyłanie pliku na repozytorium
+
+1. Uruchom stronę główną, a następnie z menu kontekstowego po lewej stronie wybierz Upload
+2. Wybierz nasze stworzone repozytorium
+3. Wybierz plik do udostępnienia, a następnie folder w jakim ma on się znaleźć w podanym repozytorium
+4. Wciśnij upload
