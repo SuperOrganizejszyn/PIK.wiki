@@ -44,7 +44,7 @@ Dostarcza wiele dodatkowych funkcjonalności, które na co dzień ułatwiają na
 
 ### Jak to działa?
 
-Gdy uruchomisz **_build_**, Travis CI klonuje repozytorium do wirtualnego środowiska i wykonuje serię zadań budujących i testujących. Jeśli coś pójdzie nie tak, końcowy status oznaczony jest jako **broken**, w przeciwnym przypadku **passed**.
+Po uruchomieniu **_builda_**, Travis CI klonuje repozytorium do wirtualnego środowiska i wykonuje serię zadań budujących i testujących. Jeśli coś pójdzie nie tak, końcowy status oznaczony jest jako **broken**, w przeciwnym przypadku **passed**.
 W przypadku pozytywnego scenariusza Travis CI może uruchomić deployment na serwerze webowym lub hoście aplikacyjnym.
 
 ### Podstawowe pojęcia
