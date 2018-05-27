@@ -101,6 +101,8 @@ Travis CI dostarcza wiele udogodnień i możliwości dostosowania procesu do wł
 
 W naszym projekcie wykorzystujemy Travis CI do budowania każdej zmiany w repozytorium (aktualnie na każdej gałęzi). Po otwarciu **pull requesta** następuje oczekiwanie na status wyzwolonych **buildów**, dopiero w momencie gdy zwrócony wynik będzie **pozytywny** następuje możliwość zmergowania kodu i zamknięcie **pull requesta**. Deployment naszej aplikacji jest wykonywany przy użyciu Heroku. Travis zapewnia nam pełną automatyzację tego procesu, logi a także dostosowanie go do naszych potrzeb poprzez proste zmiany w pliku konfiguracyjnym.
 
+![](https://github.com/SuperOrganizejszyn/PIK/blob/master/travis.png)
+
 Ważnym argumentem przy wyborze tego narzędzia był fakt, że jest on darmowy a serwer _stawia się_ praktycznie sam, w przeciwieństwie do np. Jenkinsa.
 
 Użycie tego serwera ciągłej integracji przybliżyło nam idee CI, przekonało, że takie podejście przyspiesza proces tworzenia oprogramowania, ułatwia współpracę oraz zmniejsza ryzyko wystąpienia błędów w logice aplikacji. 
