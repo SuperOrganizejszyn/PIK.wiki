@@ -54,4 +54,7 @@ W przypadku pozytywnego scenariusza Travis CI może uruchomić deployment na ser
 #### Wirtualne środowisko
 
 Travis CI daje możliwość wyboru jednego z trzech rodzajów środowiska, w którym uruchomione zostanie budowanie projektu.
-1. 
+
+1. **Container-based** - jest to domyślna opcja, dostępne środowisko to system Ubuntu uruchamiany w kontenerze.
+2. **Sudo-enabled** - system Ubuntu jest w tym przypadku uruchamiany na wirtualnej maszynie, dodatkowa funkcjonalność dostarczana przez to środowisko to wykonywanie czynności jako ```superuser```.
+3. **OS X** - używa jednego z kilku systemów operacyjnych z rodziny OS X.
