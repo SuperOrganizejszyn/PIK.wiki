@@ -139,7 +139,35 @@ Adnotacja ta mówi Spring Bootowi, żeby "zgadywał" w jaki sposób chcesz skonf
 Autokonfiguracja jest stworzona by działać dobrze ze "Starterami" ale te dwie koncepcje nie są połączone bezpośrednio. Możesz wybrać zależności jar w odosobnieniu od starterów. Spring Boot wciąż zrobi co w jego mocy by autokonfigurować aplikację.
 
 ### Metoda "main"
-Ostatnią częścią aplikacji jest metoda `main`. Jest to po prostu standardowa metoda, która odzwierciedla konwencje Javy dla punktu wejścia do aplikacji. Metoda `main` odnosi się do klasy `SpringApplication`
+Ostatnią częścią aplikacji jest metoda `main`. Jest to po prostu standardowa metoda, która odzwierciedla konwencje Javy dla punktu wejścia do aplikacji. Metoda `main` odnosi się do klasy `SpringApplication` przez wywołanie metody `run`. Klasa `SpringApplication` rozpoczyna działanie naszej aplikacji, startuje Springa, który to startuje zautokonfigurowany webserver Tomcata. Musimy przekazać `Example.class` jako argument do metody `run` by powiedzieć klasie `SpringApplication` co jest głównym komponentem Springa. Tablica `args` jest także przekazywana by mieć dostęp do argumentów z linii poleceń. 
+
+### Uruchamianie 
+W tym momencie Twoja aplikacja powinna działać. Ponieważ użyłeś POMa `spring-boot-starter-parent`, to powinieneś mieć użyteczny cel `run`, który możesz teraz użyć by wystartować aplikację. Wpisz `mvn spring-boot:run` aby wystartować aplikację. Powinieneś zobaczyć następujące wyjście:
+
+```
+$ mvn spring-boot:run
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::  (v2.0.2.RELEASE)
+....... . . .
+....... . . . (log output here)
+....... . . .
+........ Started Example in 2.222 seconds (JVM running for 6.514)
+```
+Jeśli otworzysz przeglądarkę na adresie `localhost:8080` to powinieneś zobaczyć następujące wyjście:
+```
+Hello World!
+```
+Aby zakończyć aplikację możesz użyć `ctrl-c`.
+
+### Tworzenie wykonywalnego jara
+
+
 
 
 
